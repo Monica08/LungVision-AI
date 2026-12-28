@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MediVisionAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <img src="{{ url_for('static', filename='logo.png') }}">
+        <span>MediVisionAI</span>
+    </div>
+
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/analyze">Analyze</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+
+    <h1>AI Medical Imaging System</h1>
+
+    <p>
+        Upload your chest X-ray and get instant AI-based analysis 
+        to detect possible lung infections like pneumonia.
+    </p>
+
+    <a href="/analyze">
+        <button>Start Analysis</button>
+    </a>
+
+    <div class="cards">
+        <div class="card">
+            <h3>🔍 AI Detection</h3>
+            <p>Automatically analyzes X-ray images.</p>
+        </div>
+
+        <div class="card">
+            <h3>🔥 Heatmap</h3>
+            <p>Highlights infected regions visually.</p>
+        </div>
+
+        <div class="card">
+            <h3>📄 Report</h3>
+            <p>Download a medical-style report instantly.</p>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

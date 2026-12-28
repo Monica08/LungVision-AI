@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MediVisionAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <img src="{{ url_for('static', filename='logo.png') }}">
+        <span>MediVisionAI</span>
+    </div>
+
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/analyze">Analyze</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+
+<h2>Scan Analysis</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+    <input type="text" name="patient_name" placeholder="Patient Name" required>
+
+    <input type="number" name="age" placeholder="Age" required>
+
+    <select name="gender" required>
+        <option value="" disabled selected>Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+    </select>
+
+    <input type="file" name="file" accept="image/*" required>
+
+    <button type="submit">Analyze</button>
+
+</form>
+
+{% if result %}
+
+<div class="result-card {{ 'pneumonia' if result=='PNEUMONIA' else 'normal' }}">
+    {{ result }}
+</div>
+
+<p><b>Confidence:</b> {{ confidence }}%</p>
+
+<h4>📷 Original Scan</h4>
+<img src="{{ url_for('static', filename='uploads/' + image) }}">
+
+{% if heatmap %}
+<h4>🔥 Infected Region</h4>
+<img src="{{ url_for('static', filename='uploads/' + heatmap) }}">
+{% else %}
+<div class="result-card normal">NORMAL</div>
+<p>No significant abnormalities were detected. Please consult a doctor for confirmation.</p>
+{% endif %}
+
+<br>
+
+<a href="{{ url_for('static', filename=pdf) }}" download>
+    <button>📄 Download Report</button>
+</a>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

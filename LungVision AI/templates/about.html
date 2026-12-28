@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="fade">
+
+<nav class="navbar">
+    <div class="logo">AI Med</div>
+
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/analyze">Analyze</a></li>
+        <li><a href="/about">About</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+
+    <h2>About This System</h2>
+
+    <p>
+        This application is designed to help users analyze chest X-ray images 
+        using artificial intelligence. It provides quick insights into possible 
+        lung conditions such as pneumonia.
+    </p>
+
+    <!-- PURPOSE -->
+    <h3 style="margin-top:20px;">Purpose</h3>
+
+    <p>
+        The goal of this system is to assist in early detection of lung infections 
+        and provide a simple and fast way to analyze medical images.
+    </p>
+
+    <!-- HOW IT WORKS -->
+    <h3 style="margin-top:20px;">How It Works</h3>
+
+    <p>
+        The system processes uploaded X-ray images and analyzes them using a trained AI model. 
+        It then provides a prediction along with a visual heatmap highlighting important areas 
+        in the scan.
+    </p>
+
+    <!-- FEATURES -->
+    <h3 style="margin-top:20px;">Key Features</h3>
+
+    <ul style="text-align:left; margin-top:10px;">
+        <li>AI-based pneumonia detection</li>
+        <li>Heatmap visualization of infected regions</li>
+        <li>Downloadable medical report</li>
+        <li>Simple and user-friendly interface</li>
+    </ul>
+
+    <!-- NOTE -->
+    <h3 style="margin-top:20px;">Disclaimer</h3>
+
+    <p>
+        This tool is intended for informational and educational purposes only. 
+        It does not replace professional medical diagnosis. Always consult a 
+        qualified healthcare provider for medical advice.
+    </p>
+
+</div>
+
+</body>
+</html>
